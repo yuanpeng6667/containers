@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <menuitem id="menu_x_studio_root" name="Studio Clone" sequence="10" groups="base.group_system"/>
+    <menuitem id="menu_x_studio_customize" name="Customizations" parent="menu_x_studio_root" action="action_x_studio_customize" sequence="10" groups="base.group_system"/>
+</odoo>

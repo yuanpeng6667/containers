@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_x_studio_customize_tree" model="ir.ui.view">
+        <field name="name">x.studio.customize.tree</field>
+        <field name="model">x.studio.customize</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="model_id"/>
+                <field name="created_field_id"/>
+                <field name="created_view_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_x_studio_customize_form" model="ir.ui.view">
+        <field name="name">x.studio.customize.form</field>
+        <field name="model">x.studio.customize</field>
+        <field name="arch" type="xml">
+            <form string="Studio Clone">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="model_id"/>
+                    </group>
+
+                    <notebook>
+                        <page string="Create Field">
+                            <group>
+                                <field name="new_field_name"/>
+                                <field name="new_field_description"/>
+                                <field name="new_field_ttype"/>
+                                <field name="relation" invisible="new_field_ttype != 'many2one'"/>
+                                <field name="selection_options" invisible="new_field_ttype != 'selection'"/>
+                            </group>
+                            <footer>
+                                <button string="Create Field" type="object" class="btn-primary" name="action_create_field"/>
+                            </footer>
+                        </page>
+
+                        <page string="Inject In Form">
+                            <group>
+                                <field name="created_field_id" readonly="1"/>
+                                <field name="form_view_id"/>
+                                <field name="anchor_field_name"/>
+                                <field name="created_view_id" readonly="1"/>
+                            </group>
+                            <footer>
+                                <button string="Inject Field" type="object" class="btn-primary" name="action_inject_field_in_form"/>
+                            </footer>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_x_studio_customize" model="ir.actions.act_window">
+        <field name="name">Studio Clone</field>
+        <field name="res_model">x.studio.customize</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>
